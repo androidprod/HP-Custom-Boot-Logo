@@ -1,0 +1,22 @@
+[package]
+name = "hp-custom-boot-logo"
+version = "0.1.0"
+edition = "2021"
+description = "Rust reimplementation of HPBIOSUPDREC.exe (-e) HP Custom Boot Logo utility"
+license = "MIT"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+thiserror = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Rpc",
+    "Win32_System_SystemInformation",
+    "Win32_System_Variant",
+    "Win32_System_Wmi",
+] }
